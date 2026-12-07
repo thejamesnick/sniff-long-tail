@@ -64,6 +64,10 @@ traders and on each trader's page, with their official logo linking to CoinGecko
 
 ## How Solana Mobile is used
 
+- **Sign in on connect.** Connecting asks the wallet to sign a free "Sign in to Sniff" message (Sign In With Solana
+  style: domain, address, nonce, time). No transaction and no SOL, so anyone can try signing with an empty wallet.
+  Sniff checks the Ed25519 signature against the address; declining leaves you disconnected. Code: `data/Wallet.kt`
+  (`connect`, `signIn`), `data/WalletRules.kt`.
 - **Mobile Wallet Adapter** for connect and sign. On a Seeker that's Seed Vault; on other phones, any MWA wallet
   (Phantom, Solflare, the Fake Wallet for testing). Code: `data/Wallet.kt`.
 - **Swaps** through Jupiter, built into a v0 transaction in the app (program allow-list, compute limit, fee cap),
@@ -91,6 +95,9 @@ The full list is in [CHANGELOG.md](CHANGELOG.md).
 
 You need Android Studio (or the Android SDK + JDK 21), Node 20+ for the proxy, and an Android 13+ phone or emulator
 with an MWA wallet (the [Fake Wallet](https://docs.solanamobile.com) works for testing).
+
+Every setting is listed in [`.env.example`](.env.example) (no real keys). The proxy's secrets go in
+`proxy/.dev.vars`, the app's settings in `android/local.properties`; both are git-ignored.
 
 **1. The proxy (holds your CoinGecko key):**
 

@@ -35,4 +35,24 @@ class WalletRulesTest {
         assertEquals(0, app.sniff.trade.feeBps(Network.FORK))
         assertEquals(null, app.sniff.trade.feeAccountFor(Network.FORK))
     }
+
+    // Sign in on connect: proves the wallet, costs nothing.
+    private val secret = ByteArray(32) { (it * 7 + 1).toByte() }
+    private val addr = app.sniff.bot.Keys.address(secret)
+    private val msg = WalletRules.signInMessage("sniff.app", addr, "abc123", "2026-12-07T00:00:00Z")
+
+    @Test fun signInMessageNamesTheWalletAndSaysItIsFree() {
+        assertTrue(msg.contains(addr)); assertTrue(msg.contains("Nonce: abc123")); assertTrue(msg.contains("costs nothing"))
+    }
+    @Test fun goodSignInIsAccepted() =
+        assertTrue(WalletRules.verifySignIn(addr, msg.toByteArray(), app.sniff.bot.Keys.sign(secret, msg.toByteArray())))
+    @Test fun signInFromAnotherWalletIsRefused() {
+        val other = ByteArray(32) { 9 }
+        assertFalse(WalletRules.verifySignIn(addr, msg.toByteArray(), app.sniff.bot.Keys.sign(other, msg.toByteArray())))
+    }
+    @Test fun changedMessageIsRefused() {
+        val sig = app.sniff.bot.Keys.sign(secret, msg.toByteArray())
+        assertFalse(WalletRules.verifySignIn(addr, (msg + "x").toByteArray(), sig))
+    }
+    @Test fun junkSignatureIsRefused() = assertFalse(WalletRules.verifySignIn(addr, msg.toByteArray(), ByteArray(10)))
 }

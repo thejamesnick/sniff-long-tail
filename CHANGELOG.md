@@ -5,6 +5,7 @@ What changed in each Sniff build, newest first. Version numbers match `versionNa
 
 ## 1.4.0 (versionCode 5) · 2026-12-07 · Long Tail hackathon
 
+- Connecting a wallet now asks it to sign a free "Sign in to Sniff" message (no transaction, no SOL), so you see signing work right away. Declining it leaves Sniff disconnected.
 - Live data now comes through Sniff's own CoinGecko proxy (key stays on the server, never in the app).
 - Safety card adds CoinGecko facts: honeypot, creator's share, holder count, mint/freeze when Jupiter doesn't know.
 - Top traders ranks wallets by CoinGecko's real profit, shows all-time results, and spots more bots.

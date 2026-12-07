@@ -140,7 +140,37 @@ class Wallet(private val activity: Activity) {
         }
     }
 
-    suspend fun connect(): String { session { }; return address ?: throw WalletException("No account") }
+    /**
+     * Connect = authorize, then sign a free "Sign in to Sniff" message (no transaction, no SOL) so the user, and a
+     * judge with an empty wallet, sees signing work straight away. Declining the sign-in leaves Sniff disconnected.
+     */
+    suspend fun connect(): String {
+        val wasConnected = address != null
+        try {
+            session { client -> signIn(client) }
+        } catch (e: Exception) {
+            // No sign-in, no connection: a refused or failed sign-in never leaves a wallet half-connected.
+            if (!wasConnected) withContext(Dispatchers.Main) { disconnect() }
+            throw if (e is WalletException && e.declined) WalletException("Sign in was declined, so Sniff isn't connected", declined = true) else e
+        }
+        return address ?: throw WalletException("No account")
+    }
+
+    /** The signed sign-in, checked against the address. A wallet without message signing is let through. */
+    private fun signIn(client: com.solana.mobilewalletadapter.clientlib.protocol.MobileWalletAdapterClient) {
+        val addr = address ?: throw WalletException("No account")
+        val nonce = Base58.encode(ByteArray(12).also { java.security.SecureRandom().nextBytes(it) })
+        val msg = WalletRules.signInMessage(identityUri.host ?: "sniff", addr, nonce, java.time.Instant.now().toString()).toByteArray()
+        val signed = try {
+            client.signMessagesDetached(arrayOf(msg), arrayOf(Base58.decode(addr))).get()
+        } catch (e: ExecutionException) {
+            if ((e.cause as? JsonRpc20Client.JsonRpc20RemoteException)?.code == WalletRules.METHOD_NOT_FOUND) return
+            throw e
+        }
+        val sig = signed.messages.firstOrNull()?.signatures?.firstOrNull()
+        if (sig == null || !WalletRules.verifySignIn(addr, msg, sig)) throw WalletException("The wallet's sign-in didn't check out")
+        prefs.edit().putLong("signedIn_${network.name}", System.currentTimeMillis()).apply()
+    }
 
     /** Pick another wallet or account. If the user backs out, the current one stays connected. */
     suspend fun switchAccount() { session(fresh = true) { } }
