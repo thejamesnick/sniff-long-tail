@@ -1,0 +1,3 @@
+CG_API_KEY=your-coingecko-key-here
+# Your paid Solana RPC URL (Helius etc.). Optional: without it the public RPC is used.
+RPC_URL=https://mainnet.helius-rpc.com/?api-key=your-helius-key

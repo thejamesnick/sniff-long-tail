@@ -1,0 +1,23 @@
+# Keys and wallets never go in this repo
+local.properties
+.dev.vars
+*.jks
+*.keystore
+*.apk
+*.aab
+*.json.key
+**/fee-wallet.json
+
+# Build output
+.gradle/
+build/
+**/build/
+.idea/
+*.iml
+.DS_Store
+node_modules/
+.wrangler/
+
+# Big media lives on YouTube, not in git
+*.mp4
+.DS_Store

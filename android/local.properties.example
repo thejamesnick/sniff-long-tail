@@ -1,0 +1,21 @@
+# Copy to android/local.properties (git-ignored). No real keys in this file, ever.
+sdk.dir=/path/to/Android/sdk
+
+# Your deployed CoinGecko proxy (proxy/). Empty = free GeckoTerminal data straight from the app.
+sniff.dataProxy=https://sniff-data.your-name.workers.dev
+
+# Mainnet RPC. Leave empty: the app then uses your proxy's /rpc (key stays on the server), or the public
+# Solana RPC if there's no proxy. A paid URL here gets built into the APK, so only for your own phone.
+sniff.rpcUrl=
+
+# Sniff's fee: a wrapped-SOL token account you own. Mainnet builds refuse to build without one.
+sniff.feeAccount=
+
+# Optional: Jupiter API key (higher rate limit).
+jupiter.apiKey=
+
+# Release signing (only for signed store builds).
+store.file=
+store.password=
+key.alias=
+key.password=

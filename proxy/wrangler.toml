@@ -1,0 +1,4 @@
+name = "sniff-data"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+# The CoinGecko key is a secret, never in this file:  npx wrangler secret put CG_API_KEY

@@ -1,0 +1,13 @@
+<resources>
+    <color name="sniff_ink">#0A0F14</color>
+    <style name="Theme.Sniff" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sniff_ink</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- System splash (Android 12+, our minSdk is 33): app icon in the middle, "Data powered by" + the official
+             CoinGecko logo at the bottom, all in the same first frame. splash_brand picks CoinGecko or GeckoTerminal
+             at build time (build.gradle.kts). Held ~1 s in MainActivity so it can be read. -->
+        <item name="android:windowSplashScreenBackground">@color/sniff_ink</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_brand</item>
+    </style>
+</resources>
