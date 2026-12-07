@@ -10,7 +10,7 @@ Built for **Long Tail** (CoinGecko × Superteam), track: **Seeker Mobile Apps wi
 |---|---|---|
 | ![Splash](screenshots/1-splash.png) | ![Safety check](screenshots/2-safety-check.png) | ![Top traders](screenshots/3-top-traders.png) |
 
-- **Download the APK:** [latest release](../../releases/latest)
+- **Download the APK:** [Sniff-1.4.0.apk](https://github.com/thejamesnick/sniff-long-tail/releases/download/v1.4.0/Sniff-1.4.0.apk) ([all releases](../../releases))
 - **Demo video (3 min):** _link coming_
 
 ## Why I built it
