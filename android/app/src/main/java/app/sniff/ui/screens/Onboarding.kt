@@ -86,8 +86,8 @@ fun Welcome(onDone: () -> Unit) {
                     SafetyBadge(Level.OK); SafetyBadge(Level.CAREFUL); SafetyBadge(Level.DANGER)
                 }
             }
-            Point(Icons.Rounded.Lock, "You approve every trade", "Swipe, then approve in your wallet (Seed Vault, Phantom, Solflare…). Sniff never holds your keys or money.")
-            Point(Icons.Rounded.NotificationsActive, "Pings when it's time to sell", "Set 2x or −30% on anything you hold. Sniff never sells by itself.")
+            Point(Icons.Rounded.Lock, "You approve your trades", "Swipe, then approve in your wallet (Seed Vault, Phantom, Solflare…). Its keys never leave it. Only the optional Bot trades by itself, from its own separate wallet.")
+            Point(Icons.Rounded.NotificationsActive, "Pings when it's time to sell", "Set 2x or −30% on anything you hold. Only the Bot sells by itself, if you turn it on.")
             Spacer(Modifier.height(16.dp))
         }
         PrimaryButton(

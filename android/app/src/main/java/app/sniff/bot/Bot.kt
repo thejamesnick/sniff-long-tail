@@ -41,7 +41,7 @@ object Bot {
     const val CHANNEL_RUN = "sniff_bot_running"
     const val CHANNEL_TRADES = "sniff_bot_trades"
 
-    /** Only builds for the owner's phone and the test lab get the bot. Never the store build. */
+    /** On in every build, the store one too (S30). */
     val enabled get() = BuildConfig.BOT
 
     fun init(context: Context) {
@@ -508,7 +508,7 @@ object Bot {
     suspend fun onMove(context: Context, m: Move) {
         if (!::prefs.isInitialized) init(context)
         val f = Follow.get(m.wallet) ?: return
-        // Builds without the bot (store): just the notification, it opens the token page.
+        // Builds without the bot: just the notification, it opens the token page.
         if (!enabled) {
             val sym = runCatching { Jupiter.search(m.mint).firstOrNull { it.mint == m.mint } }.getOrNull()?.also { Cache.remember(listOf(it)) }?.symbol ?: nameOf(m.mint)
             notify(context, "🔔 ${Fmt.shortAddress(f.wallet)} ${if (m.buy) "bought" else "sold"} $sym", Fmt.usd(m.quoteUsd), m.mint, buy = m.buy); return

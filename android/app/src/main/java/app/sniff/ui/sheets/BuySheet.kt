@@ -334,7 +334,7 @@ fun BuySheet(token: Token, facts: List<Fact>, level: Level?, preset: BuyPreset? 
             if (danger) TextButton(onClose, Modifier.fillMaxWidth().height(48.dp)) { Text("Don't buy", style = MaterialTheme.typography.labelLarge, color = Sniff.Cream) }
             Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.Top) {
                 Icon(Icons.Rounded.Lock, null, Modifier.size(16.dp), tint = Sniff.Slate)
-                Text("Your wallet will ask you to approve. Sniff never holds your keys.", Modifier.padding(start = 10.dp),
+                Text("Your wallet will ask you to approve. Sniff never sees its keys.", Modifier.padding(start = 10.dp),
                     style = MaterialTheme.typography.bodySmall, color = Sniff.Slate)
             }
         }

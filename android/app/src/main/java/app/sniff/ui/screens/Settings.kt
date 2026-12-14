@@ -1,5 +1,8 @@
 package app.sniff.ui.screens
 
+import app.sniff.bot.Bot
+import app.sniff.bot.BotService
+import app.sniff.bot.BotWallet
 import app.sniff.*
 import app.sniff.data.*
 import app.sniff.trade.*
@@ -197,7 +200,8 @@ internal fun SettingsSheet(onClose: () -> Unit) {
         if (confirmDelete) androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text("Delete Sniff's data?") },
-            text = { Text("This removes your trade history, P/L, reminders, alerts and settings from this phone, and disconnects your wallet. Your tokens and SOL stay in your wallet. This can't be undone.") },
+            text = { Text("This removes your trade history, P/L, reminders, alerts and settings from this phone, and disconnects your wallet. Your tokens and SOL stay in your wallet. " +
+                (if (BotWallet.exists) "The Bot, its rules and its wallet are kept, so you can't lose its money by accident. " else "") + "This can't be undone.") },
             confirmButton = {
                 TextButton({
                     confirmDelete = false
@@ -231,10 +235,12 @@ fun openUrl(ctx: android.content.Context, url: String) {
     runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
-/** Everything Sniff keeps lives on the phone (no accounts, no server). This wipes all of it. */
+/** Wipes what Sniff keeps on the phone, except the Bot and its wallet: deleting that key could lose real money. */
 fun deleteLocalData(ctx: android.content.Context) {
     listOf("sniff", "sniff_ledger", "sniff_watch").forEach { ctx.getSharedPreferences(it, android.content.Context.MODE_PRIVATE).edit().clear().apply() }
     androidx.work.WorkManager.getInstance(ctx).cancelAllWork()
+    // cancelAllWork also dropped the Bot's 15-minute backup check: put it back if the Bot is on.
+    if (Bot.enabled && Bot.running) BotService.start(ctx)
     runCatching { java.io.File(ctx.cacheDir, "share").deleteRecursively() }
     ctx.getSharedPreferences("sniff_seen", android.content.Context.MODE_PRIVATE).edit().clear().apply()
     Ledger.bump(); Watch.bump(); Sniffed.bump()

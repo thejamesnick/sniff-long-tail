@@ -10,7 +10,7 @@ Built for **Long Tail** (CoinGecko × Superteam), track: **Seeker Mobile Apps wi
 |---|---|---|
 | ![Splash](screenshots/1-splash.png) | ![Safety check](screenshots/2-safety-check.png) | ![Top traders](screenshots/3-top-traders.png) |
 
-- **Download the APK:** [Sniff-1.4.0.apk](https://github.com/thejamesnick/sniff-long-tail/releases/download/v1.4.0/Sniff-1.4.0.apk) ([all releases](../../releases))
+- **Download the APK:** [Sniff-1.4.1.apk](https://github.com/thejamesnick/sniff-long-tail/releases/download/v1.4.1/Sniff-1.4.1.apk) ([all releases](../../releases))
 - **Demo video (3 min):** _link coming_
 
 ## Why I built it
@@ -36,10 +36,12 @@ connect whatever wallet app you already have.
    (CoinGecko top traders), shows each one's all-time Solana profit (CoinGecko wallet PnL), and drops bots.
 3. **In your pocket.** Follow a trader and your phone buzzes the second they buy or sell. The notification has a
    Buy button at your own default amount: one tap opens the Buy sheet, ready to swipe.
-4. **You stay in control.** Every trade is signed in your wallet through Mobile Wallet Adapter (Seed Vault on a
-   Seeker). Sniff never holds your keys. The buy sheet shows exactly what you pay: amount, price impact, slippage,
+4. **You stay in control.** Every trade you make is signed in your wallet through Mobile Wallet Adapter (Seed Vault on
+   a Seeker). Sniff never holds that wallet's keys. The buy sheet shows exactly what you pay: amount, price impact, slippage,
    Sniff's fee, network fee, and the least you'll get.
-5. **The Bot (optional).** A separate small wallet that can copy a followed trader's buys and sell on your rules.
+5. **The Bot (optional).** A separate small wallet that can copy a followed trader's buys and sell on your rules. It
+   signs its own trades, so its key is kept on your phone, encrypted with Android Keystore. Only fund it with what you
+   can afford to lose.
 
 ## How CoinGecko API is used
 

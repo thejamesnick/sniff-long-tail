@@ -3,6 +3,12 @@
 What changed in each Sniff build, newest first. Version numbers match `versionName` / `versionCode` in
 `android/app/build.gradle.kts`. Bump both for every build that goes on a phone, or the phone won't update.
 
+## 1.4.1 (versionCode 6) · 2026-12-14
+
+- The Bot is now in every build, the store build too: Bot tab, its own wallet, copy buys, "Bot +$1" and the background service.
+- "Delete Sniff's data" says the Bot and its wallet are kept, and no longer stops a running Bot's backup check.
+- Welcome and buy/sell text now say that only the optional Bot trades by itself, from its own wallet.
+
 ## 1.4.0 (versionCode 5) · 2026-12-07 · Long Tail hackathon
 
 - Connecting a wallet now asks it to sign a free "Sign in to Sniff" message (no transaction, no SOL), so you see signing work right away. Declining it leaves Sniff disconnected.

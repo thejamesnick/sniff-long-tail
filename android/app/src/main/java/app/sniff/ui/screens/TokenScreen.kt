@@ -254,7 +254,7 @@ fun TokenScreen(initial: Token, onBack: () -> Unit) {
                 Modifier.weight(1f).height(56.dp), shape = RoundedCornerShape(28.dp),
                 colors = ButtonDefaults.buttonColors(Sniff.S3, Sniff.Cream),
             ) { Text("Sell", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp)) }
-            // Bag Bot (personal/dev builds): buy one bag with the bot's (paper) budget, no wallet.
+            // Bag Bot: buy one bag with the bot's (paper) budget, no wallet.
             if (Bot.enabled && Bot.started) {
                 val botCtx = androidx.compose.ui.platform.LocalContext.current
                 val inBot = Bot.bags().any { it.mint == token.mint && it.open }

@@ -16,7 +16,7 @@ import javax.crypto.spec.GCMParameterSpec
 
 /**
  * The bot's own wallet (S27), like a Telegram trading bot's: Sniff makes it (or you import one), you save the
- * 12 words, fund it, and the bot signs its own trades with no pop-ups. Personal and dev builds only.
+ * 12 words, fund it, and the bot signs its own trades with no pop-ups.
  *
  * Storage: the words (or the imported private key) are encrypted with an AES-GCM key that lives in the phone's
  * Android Keystore and can't be copied off it. The key needs no fingerprint, so the bot can trade with the

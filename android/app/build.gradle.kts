@@ -18,8 +18,8 @@ android {
         applicationId = "app.sniff"
         minSdk = 33
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.4.0"
+        versionCode = 6
+        versionName = "1.4.1"
         // Mainnet switch: off in test builds (virtual Seeker = public test seed). Turn on for the real release.
         buildConfigField("boolean", "SHOW_MAINNET", "false")
         // Sniff's fee token accounts (wrapped SOL). Fork: a throwaway test owner (tools/fork-test/feeowner.json).
@@ -29,7 +29,7 @@ android {
         buildConfigField("String", "JUPITER_API_KEY", "\"${localProps.getProperty("jupiter.apiKey", "")}\"")
         // Store build = mainnet only, no test fork, no cleartext HTTP. Dev builds keep the fork.
         buildConfigField("boolean", "STORE", "false")
-        // Bag Bot (docs/17-bag-bot.md): dev builds and the owner's personal build only, never the store.
+        // Bag Bot (docs/17-bag-bot.md): in every build, the store one too (S30).
         buildConfigField("boolean", "BOT", "true")
         // Sniff's data proxy (proxy/): holds the CoinGecko key so it never ships in the app. Empty = GeckoTerminal direct.
         buildConfigField("String", "DATA_PROXY", "\"${(project.findProperty("sniff.dataProxy") as String?) ?: localProps.getProperty("sniff.dataProxy", "")}\"")
@@ -79,7 +79,6 @@ android {
             initWith(getByName("release"))
             matchingFallbacks += "release"
             buildConfigField("boolean", "STORE", "true")
-            buildConfigField("boolean", "BOT", "false")
             buildConfigField("boolean", "SHOW_MAINNET", "true")
             buildConfigField("boolean", "SHOTS", "false")
             manifestPlaceholders["cleartext"] = "false"
@@ -98,12 +97,11 @@ android {
         signingConfig = signingConfigs.getByName("debug")
     }
 
-    // The owner's own phone: the store build plus the Bot, real key. Charges the 0.8% fee like production
+    // The owner's own phone: same app as the store build, real key. Charges the 0.8% fee like production
     // (NJ, 2026-12-05: "fee on all builds"; the Bot itself stays free). Not for the dApp Store. ./gradlew :app:assemblePersonal
     buildTypes.create("personal") {
         initWith(buildTypes.getByName("store"))
         matchingFallbacks += "release"
-        buildConfigField("boolean", "BOT", "true")
         signingConfig = if (localProps.getProperty("store.file") != null) signingConfigs.getByName("store") else null
     }
 
@@ -145,7 +143,7 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.1.0")
     // Mobile Wallet Adapter (connect + sign through Seed Vault)
     implementation("com.solanamobile:mobile-wallet-adapter-clientlib:2.2.0")
-    // Bot wallet (personal/dev builds): Ed25519 signing + PBKDF2 for the 12 words
+    // Bot wallet: Ed25519 signing + PBKDF2 for the 12 words
     implementation("org.bouncycastle:bcprov-jdk18on:1.80")
     // QR code for the bot wallet address (encode only, pure Java)
     implementation("com.google.zxing:core:3.5.3")

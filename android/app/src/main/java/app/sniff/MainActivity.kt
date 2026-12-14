@@ -163,7 +163,7 @@ private val tabs = listOf(
     Tab("Trending", Icons.AutoMirrored.Rounded.TrendingUp),
     Tab("Portfolio", Icons.Rounded.PieChart),
     Tab("Watch", Icons.Rounded.NotificationsNone),   // sell reminders + token alerts (Sniff Watch v1)
-) + if (Bot.enabled) listOf(Tab("Bot", Icons.Rounded.SmartToy)) else emptyList()   // Bag Bot: dev + personal builds only
+) + if (Bot.enabled) listOf(Tab("Bot", Icons.Rounded.SmartToy)) else emptyList()
 
 @Composable
 fun SniffApp() {
